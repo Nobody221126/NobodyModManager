@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>NobodyModManager</AssemblyName>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <GameDir Condition="'$(GameDir)' == ''">$(NOBODY_GAME_DIR)</GameDir>
+  </PropertyGroup>
+  <Target Name="CheckGameInstall" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(GameDir)/BepInEx/interop/Assembly-CSharp.dll')" Text="Pass -p:GameDir or set NOBODY_GAME_DIR to a Nobody install with generated BepInEx assemblies." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="$(GameDir)/BepInEx/core/BepInEx.Core.dll;$(GameDir)/BepInEx/core/BepInEx.Unity.IL2CPP.dll;$(GameDir)/BepInEx/core/SemanticVersioning.dll;$(GameDir)/BepInEx/core/Il2CppInterop.Runtime.dll;$(GameDir)/BepInEx/interop/Assembly-CSharp.dll;$(GameDir)/BepInEx/interop/Il2Cppmscorlib.dll;$(GameDir)/BepInEx/interop/UnityEngine.CoreModule.dll;$(GameDir)/BepInEx/interop/UnityEngine.UIModule.dll;$(GameDir)/BepInEx/interop/UnityEngine.UI.dll;$(GameDir)/BepInEx/interop/UnityEngine.TextRenderingModule.dll;$(GameDir)/BepInEx/interop/UnityEngine.InputLegacyModule.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

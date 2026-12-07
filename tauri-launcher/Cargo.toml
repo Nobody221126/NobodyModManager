@@ -1,0 +1,18 @@
+[package]
+name = "nobody-mod-manager-tauri-preview"
+version = "0.5.0"
+edition = "2021"
+build = "build.rs"
+
+[[bin]]
+name = "NobodyModManager"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+nobody-mod-manager = { path = ".." }
+tauri = "2"
+serde = { version = "1", features = ["derive"] }
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_UI_Controls_Dialogs", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }

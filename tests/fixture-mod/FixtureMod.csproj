@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName Condition="'$(Dependent)' != 'true'">NobodyModManager.Fixture</AssemblyName>
+    <AssemblyName Condition="'$(Dependent)' == 'true'">NobodyModManager.Fixture.Dependent</AssemblyName>
+    <DefineConstants Condition="'$(Dependent)' == 'true'">$(DefineConstants);DEPENDENT</DefineConstants>
+    <IntermediateOutputPath>obj/$(Dependent)/$(Configuration)/</IntermediateOutputPath>
+    <OutputPath>bin/$(Dependent)/</OutputPath>
+    <AssemblyName Condition="'$(FixtureVersion)' == '1.1.0' and '$(Dependent)' != 'true'">NobodyModManager.Fixture.1.1.0</AssemblyName>
+    <DefineConstants Condition="'$(FixtureVersion)' == '1.1.0' and '$(Dependent)' != 'true'">$(DefineConstants);FIXTURE_1_1_0</DefineConstants>
+    <IntermediateOutputPath Condition="'$(FixtureVersion)' == '1.1.0' and '$(Dependent)' != 'true'">obj/fixture-1.1.0/$(Configuration)/</IntermediateOutputPath>
+    <OutputPath Condition="'$(FixtureVersion)' == '1.1.0' and '$(Dependent)' != 'true'">bin/fixture-1.1.0/</OutputPath>
+    <AssemblyName Condition="'$(Variant)' == 'conflict'">NobodyModManager.Fixture.Conflict</AssemblyName>
+    <AssemblyName Condition="'$(Variant)' == 'invalid'">NobodyModManager.Fixture.Invalid</AssemblyName>
+    <AssemblyName Condition="'$(Variant)' == 'minimum'">NobodyModManager.Fixture.Minimum</AssemblyName>
+    <DefineConstants Condition="'$(Variant)' == 'conflict'">$(DefineConstants);CONFLICT</DefineConstants>
+    <DefineConstants Condition="'$(Variant)' == 'invalid'">$(DefineConstants);INVALID_INCOMPATIBILITY</DefineConstants>
+    <DefineConstants Condition="'$(Variant)' == 'minimum'">$(DefineConstants);MINIMUM</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx.Core" HintPath="$(GameDir)/BepInEx/core/BepInEx.Core.dll" Private="false" />
+    <Reference Include="BepInEx.Unity.IL2CPP" HintPath="$(GameDir)/BepInEx/core/BepInEx.Unity.IL2CPP.dll" Private="false" />
+  </ItemGroup>
+</Project>
